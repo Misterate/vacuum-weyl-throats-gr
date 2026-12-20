@@ -1,0 +1,322 @@
+{
+  "analytical_constants": {
+    "delta_c_LTB": 1.68647,
+    "n_s_Meszaros": 1.0,
+    "g_Heath": 0.795,
+    "mu_df_Chandrasekhar": 0.072,
+    "eta_Roche": 0.2887,
+    "f_sub_pure_GR": 0.068,
+    "c200_samples": {
+      "1e9_Msun": 22.178,
+      "1e10_Msun": 18.574,
+      "1e11_Msun": 15.216,
+      "1e12_Msun": 12.126,
+      "1e13_Msun": 9.329
+    }
+  },
+  "sparc_28_benchmark": {
+    "median_28": 1.453,
+    "by_regime_median": {
+      "HSB": 1.419,
+      "Intermediate": 1.378,
+      "LSB": 2.136,
+      "Dwarf": 0.967
+    },
+    "rows": [
+      {
+        "galaxy": "NGC2841",
+        "regime": "HSB",
+        "n_pts": 50,
+        "log10_M200": 12.56,
+        "c200": 7.65,
+        "alpha_in": -0.89,
+        "chi2_dof_pure_GR": 1.42,
+        "chi2_dof_NFW": 1.39
+      },
+      {
+        "galaxy": "NGC7814",
+        "regime": "HSB",
+        "n_pts": 18,
+        "log10_M200": 11.92,
+        "c200": 18.27,
+        "alpha_in": -0.9,
+        "chi2_dof_pure_GR": 0.48,
+        "chi2_dof_NFW": 0.51
+      },
+      {
+        "galaxy": "UGC02953",
+        "regime": "HSB",
+        "n_pts": 115,
+        "log10_M200": 12.33,
+        "c200": 10.65,
+        "alpha_in": -0.99,
+        "chi2_dof_pure_GR": 4.34,
+        "chi2_dof_NFW": 4.34
+      },
+      {
+        "galaxy": "NGC5055",
+        "regime": "HSB",
+        "n_pts": 28,
+        "log10_M200": 11.84,
+        "c200": 12.71,
+        "alpha_in": -0.86,
+        "chi2_dof_pure_GR": 1.27,
+        "chi2_dof_NFW": 1.28
+      },
+      {
+        "galaxy": "NGC7331",
+        "regime": "HSB",
+        "n_pts": 36,
+        "log10_M200": 12.31,
+        "c200": 11.52,
+        "alpha_in": -0.54,
+        "chi2_dof_pure_GR": 0.9,
+        "chi2_dof_NFW": 0.81
+      },
+      {
+        "galaxy": "NGC2998",
+        "regime": "HSB",
+        "n_pts": 13,
+        "log10_M200": 11.92,
+        "c200": 12.14,
+        "alpha_in": -1.03,
+        "chi2_dof_pure_GR": 2.63,
+        "chi2_dof_NFW": 2.73
+      },
+      {
+        "galaxy": "NGC0891",
+        "regime": "HSB",
+        "n_pts": 18,
+        "log10_M200": 11.85,
+        "c200": 26.52,
+        "alpha_in": -0.58,
+        "chi2_dof_pure_GR": 3.35,
+        "chi2_dof_NFW": 3.79
+      },
+      {
+        "galaxy": "NGC3198",
+        "regime": "Intermediate",
+        "n_pts": 43,
+        "log10_M200": 11.6,
+        "c200": 14.57,
+        "alpha_in": -0.75,
+        "chi2_dof_pure_GR": 0.98,
+        "chi2_dof_NFW": 1.34
+      },
+      {
+        "galaxy": "NGC2403",
+        "regime": "Intermediate",
+        "n_pts": 73,
+        "log10_M200": 11.56,
+        "c200": 15.5,
+        "alpha_in": -0.44,
+        "chi2_dof_pure_GR": 4.86,
+        "chi2_dof_NFW": 3.21
+      },
+      {
+        "galaxy": "NGC6503",
+        "regime": "Intermediate",
+        "n_pts": 31,
+        "log10_M200": 11.2,
+        "c200": 21.71,
+        "alpha_in": -0.55,
+        "chi2_dof_pure_GR": 1.38,
+        "chi2_dof_NFW": 1.24
+      },
+      {
+        "galaxy": "NGC3521",
+        "regime": "Intermediate",
+        "n_pts": 41,
+        "log10_M200": 12.66,
+        "c200": 13.07,
+        "alpha_in": -0.1,
+        "chi2_dof_pure_GR": 0.21,
+        "chi2_dof_NFW": 0.27
+      },
+      {
+        "galaxy": "NGC2903",
+        "regime": "Intermediate",
+        "n_pts": 34,
+        "log10_M200": 11.59,
+        "c200": 39.81,
+        "alpha_in": -0.64,
+        "chi2_dof_pure_GR": 5.25,
+        "chi2_dof_NFW": 6.01
+      },
+      {
+        "galaxy": "NGC5033",
+        "regime": "Intermediate",
+        "n_pts": 22,
+        "log10_M200": 11.85,
+        "c200": 24.58,
+        "alpha_in": -0.81,
+        "chi2_dof_pure_GR": 2.89,
+        "chi2_dof_NFW": 3.04
+      },
+      {
+        "galaxy": "NGC3953",
+        "regime": "Intermediate",
+        "n_pts": 8,
+        "log10_M200": 11.59,
+        "c200": 14.04,
+        "alpha_in": -1.22,
+        "chi2_dof_pure_GR": 0.36,
+        "chi2_dof_NFW": 0.53
+      },
+      {
+        "galaxy": "UGC00128",
+        "regime": "LSB",
+        "n_pts": 22,
+        "log10_M200": 11.51,
+        "c200": 14.33,
+        "alpha_in": -0.49,
+        "chi2_dof_pure_GR": 2.45,
+        "chi2_dof_NFW": 1.94
+      },
+      {
+        "galaxy": "F568-3",
+        "regime": "LSB",
+        "n_pts": 18,
+        "log10_M200": 11.72,
+        "c200": 12.02,
+        "alpha_in": -0.25,
+        "chi2_dof_pure_GR": 1.77,
+        "chi2_dof_NFW": 3.74
+      },
+      {
+        "galaxy": "F571-8",
+        "regime": "LSB",
+        "n_pts": 13,
+        "log10_M200": 11.97,
+        "c200": 17.51,
+        "alpha_in": -0.23,
+        "chi2_dof_pure_GR": 3.24,
+        "chi2_dof_NFW": 8.01
+      },
+      {
+        "galaxy": "UGC05750",
+        "regime": "LSB",
+        "n_pts": 11,
+        "log10_M200": 11.24,
+        "c200": 9.02,
+        "alpha_in": -0.28,
+        "chi2_dof_pure_GR": 0.4,
+        "chi2_dof_NFW": 1.51
+      },
+      {
+        "galaxy": "NGC1003",
+        "regime": "LSB",
+        "n_pts": 36,
+        "log10_M200": 11.56,
+        "c200": 8.61,
+        "alpha_in": -0.39,
+        "chi2_dof_pure_GR": 2.32,
+        "chi2_dof_NFW": 2.27
+      },
+      {
+        "galaxy": "UGC04325",
+        "regime": "LSB",
+        "n_pts": 8,
+        "log10_M200": 10.72,
+        "c200": 35.21,
+        "alpha_in": -0.52,
+        "chi2_dof_pure_GR": 2.14,
+        "chi2_dof_NFW": 3.35
+      },
+      {
+        "galaxy": "F563-1",
+        "regime": "LSB",
+        "n_pts": 17,
+        "log10_M200": 11.27,
+        "c200": 21.2,
+        "alpha_in": -0.22,
+        "chi2_dof_pure_GR": 0.75,
+        "chi2_dof_NFW": 1.15
+      },
+      {
+        "galaxy": "DDO154",
+        "regime": "Dwarf",
+        "n_pts": 12,
+        "log10_M200": 10.43,
+        "c200": 13.22,
+        "alpha_in": -0.48,
+        "chi2_dof_pure_GR": 1.58,
+        "chi2_dof_NFW": 3.11
+      },
+      {
+        "galaxy": "DDO168",
+        "regime": "Dwarf",
+        "n_pts": 10,
+        "log10_M200": 11.04,
+        "c200": 11.63,
+        "alpha_in": -0.47,
+        "chi2_dof_pure_GR": 6.43,
+        "chi2_dof_NFW": 10.19
+      },
+      {
+        "galaxy": "IC2574",
+        "regime": "Dwarf",
+        "n_pts": 34,
+        "log10_M200": 11.49,
+        "c200": 5.87,
+        "alpha_in": -0.35,
+        "chi2_dof_pure_GR": 0.97,
+        "chi2_dof_NFW": 4.39
+      },
+      {
+        "galaxy": "NGC2366",
+        "regime": "Dwarf",
+        "n_pts": 26,
+        "log10_M200": 10.46,
+        "c200": 16.7,
+        "alpha_in": -0.23,
+        "chi2_dof_pure_GR": 1.49,
+        "chi2_dof_NFW": 3.18
+      },
+      {
+        "galaxy": "NGC3109",
+        "regime": "Dwarf",
+        "n_pts": 25,
+        "log10_M200": 12.08,
+        "c200": 7.27,
+        "alpha_in": -0.48,
+        "chi2_dof_pure_GR": 0.58,
+        "chi2_dof_NFW": 5.44
+      },
+      {
+        "galaxy": "UGC07524",
+        "regime": "Dwarf",
+        "n_pts": 31,
+        "log10_M200": 10.9,
+        "c200": 15.41,
+        "alpha_in": -0.39,
+        "chi2_dof_pure_GR": 0.33,
+        "chi2_dof_NFW": 0.83
+      },
+      {
+        "galaxy": "NGC3741",
+        "regime": "Dwarf",
+        "n_pts": 21,
+        "log10_M200": 10.57,
+        "c200": 11.3,
+        "alpha_in": -0.56,
+        "chi2_dof_pure_GR": 0.44,
+        "chi2_dof_NFW": 0.4
+      }
+    ]
+  },
+  "sparc_121_full": {
+    "N_gal": 121,
+    "pure_GR_median_chi2_dof": 0.913,
+    "pure_GR_mean_chi2_dof": 2.137,
+    "NFW_median_chi2_dof": 1.297,
+    "NFW_mean_chi2_dof": 2.538
+  },
+  "figures_generated": [
+    "fig1_matched_asymptotics.pdf",
+    "fig2_asteroid_window.pdf",
+    "fig3_ltb_c200_and_slopes.pdf",
+    "fig4_sparc_ltb_roche.pdf",
+    "fig5_bullet_cluster.pdf"
+  ]
+}

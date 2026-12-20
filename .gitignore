@@ -1,0 +1,22 @@
+# Third-party SPARC public data caches (never commit upstream .mrt tables)
+data_cache/
+SPARC/
+Rotmod_LTG/
+*.mrt
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
