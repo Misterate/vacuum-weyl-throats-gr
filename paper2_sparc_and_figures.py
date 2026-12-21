@@ -11,10 +11,12 @@ Live Computations Performed on Run:
       c_200(M_200) = 4 * [1 + z_coll(0.01 * M_200)]
     using delta_c = (3/5)*(3*pi/2)^(2/3) = 1.68647, n_s = 1 Meszaros/BBKS transfer T(k),
     and CMB-anchored EdS linear variance normalization SIGMA8_EDS_CMB = 1.04108 (= 0.811/0.779),
-    plus Lacey-Cole / Chandrasekhar DF (t_df/t_dyn < 6.18 => mu_df = 0.072) / Roche stripping
+    plus Lacey-Cole / Chandrasekhar DF (Delta_t_inf/t_dyn = 10*H0*Delta_t_inf = 6.18 for
+    Delta_200 virial t_dyn = (10*H0)^-1 => mu_df = 0.072) / Roche stripping
     (eta_Roche = 1/(2*sqrt(3)) = 0.2887) yielding surviving bound sub-halo fraction f_sub = 0.068.
   - Runs the full N = 121 SPARC (Q <= 2, N_pts >= 10) and 28-galaxy stratified Nelder-Mead
-    rotation-curve optimizations live (plus cross-paper omega_m = 0.13713 lock check).
+    rotation-curve optimizations live at shared omega_throat = 0.11476 (omega_m = 0.13713),
+    plus archived secondary sensitivity check at Planck omega_m = 0.14210 (omega_throat = 0.11973).
   - Renders Section 4 hardware bounds (Fig. 2) and Section 5.4 Bullet Cluster convergence map
     (Fig. 5) from the analytical closed-form bounds and merger centroids derived in the text.
 
@@ -45,10 +47,11 @@ C_M_S = 2.99792458e8
 G_SI = 6.67430e-11
 KPC_M = 3.085677581491367e19
 MSUN_KG = 1.98847e30
-H0_FID = 70.0           # km / s / Mpc (SPARC Lelli et al. 2016 virial convention)
-OMEGA_B = 0.02237       # BBN baryon density omega_b = Omega_b h^2
-OMEGA_M_EFF = 0.14210   # Standard Planck dust benchmark (0.02237 + 0.11973)
-OMEGA_M_P1_LOCK = 0.13713  # Paper 1 Split-Beam optical optimum (0.02237 + 0.11476)
+H0_FID = 70.0                # km / s / Mpc (SPARC Lelli et al. 2016 virial convention)
+OMEGA_B = 0.02237            # BBN baryon density omega_b = Omega_b h^2
+OMEGA_THROAT = 0.11476       # Shared primordial Weyl-throat initial-data density (matches Paper 1)
+OMEGA_M_EFF = OMEGA_B + OMEGA_THROAT  # 0.13713 primary default
+OMEGA_M_PLANCK_REF = 0.14210 # Secondary sensitivity benchmark (0.02237 + 0.11973)
 
 # Planck CMB primordial curvature normalization extrapolated under pure EdS (Omega_m = 1)
 # linear dust growth prior to late-time void/coasting suppression (= 0.811 / 0.779)
@@ -56,7 +59,9 @@ SIGMA8_EDS_CMB = 0.811 / 0.779  # 1.0410783...
 
 # Exact Pure-GR Analytical Constants
 DELTA_C_LTB = (3.0 / 5.0) * ((3.0 * math.pi / 2.0) ** (2.0 / 3.0))  # 1.6864701998...
-MU_DF_CHANDRA = 0.072                    # 1.17 / (mu * ln(1/mu)) = 6.176 (~ 1 t_H)
+# Virial Delta_200 dynamical time t_dyn = R_200/V_200 = (10 H_0)^-1; over median Lacey-Cole
+# progenitor infall lookback Delta_t_inf ~ 0.618 H_0^-1 (~8.6-8.9 Gyr), Delta_t_inf/t_dyn = 6.18
+MU_DF_CHANDRA = 0.072                    # 1.17 / (mu * ln(1/mu)) = 6.176 = 10 H_0 Delta_t_inf
 ETA_ROCHE = 1.0 / (2.0 * math.sqrt(3.0)) # 0.288675...
 F_SUB_PURE_GR = 0.068                    # Lacey-Cole + Chandrasekhar DF + Roche stripping
 
@@ -464,7 +469,7 @@ def make_fig3_ltb_concentration_and_slopes() -> None:
     ax.plot(m_arr, c_ltb, color="#0072B2", lw=2.3, label=r"Pure-GR LTB collapse ($\delta_c=1.68647,\ n_s=1,\ \sigma_{8,\mathrm{EdS}}=1.041$)")
     sample_m = [1e9, 1e10, 1e11, 1e12, 1e13]
     sample_c = [ltb_collapse_c200(m) for m in sample_m]
-    ax.scatter(sample_m, sample_c, color="#D55E00", s=32, zorder=5, label=r"Anchor points ($22.18 \to 9.33$)")
+    ax.scatter(sample_m, sample_c, color="#D55E00", s=32, zorder=5, label=rf"Anchor points (${sample_c[0]:.2f} \to {sample_c[-1]:.2f}$)")
     ax.set_xscale("log")
     ax.set_xlabel(r"Virial halo mass $M_{200}\ [M_\odot]$")
     ax.set_ylabel(r"Analytical concentration $c_{200}(M_{200})$")
@@ -612,9 +617,9 @@ def main() -> None:
     ext_ltb = [fit_sparc_full_detail(meta[g], curves[g], f_sub=F_SUB_PURE_GR, wm=OMEGA_M_EFF)["chi2_dof"] for g in ext_gals]
     ext_nfw = [fit_sparc_nfw(meta[g], curves[g])["chi2_dof"] for g in ext_gals]
 
-    # Task 3.1: Cross-paper omega_m = 0.13713 (omega_throat = 0.11476) lock check
-    ext_p1_lock = [fit_sparc_full_detail(meta[g], curves[g], f_sub=F_SUB_PURE_GR, wm=OMEGA_M_P1_LOCK)["chi2_dof"] for g in ext_gals]
-    c200_p1_lock = {f"1e{p}_Msun": round(ltb_collapse_c200(10.0 ** p, wm=OMEGA_M_P1_LOCK), 3) for p in (9, 10, 11, 12, 13)}
+    # Secondary sensitivity check at Planck dust benchmark omega_m = 0.14210 (omega_throat = 0.11973)
+    ext_planck_ref = [fit_sparc_full_detail(meta[g], curves[g], f_sub=F_SUB_PURE_GR, wm=OMEGA_M_PLANCK_REF)["chi2_dof"] for g in ext_gals]
+    c200_planck_ref = {f"1e{p}_Msun": round(ltb_collapse_c200(10.0 ** p, wm=OMEGA_M_PLANCK_REF), 3) for p in (9, 10, 11, 12, 13)}
 
     quad_res = make_fig1_matched_asymptotics()
     make_fig2_asteroid_window()
@@ -625,6 +630,9 @@ def main() -> None:
     summary = {
         "quadrature_verification": quad_res,
         "analytical_constants": {
+            "omega_b": OMEGA_B,
+            "omega_throat": OMEGA_THROAT,
+            "omega_m_eff": round(OMEGA_M_EFF, 5),
             "delta_c_LTB": round(DELTA_C_LTB, 5),
             "n_s_Meszaros": 1.0,
             "sigma8_EdS_CMB": round(SIGMA8_EDS_CMB, 5),
@@ -646,13 +654,13 @@ def main() -> None:
             "NFW_median_chi2_dof": round(float(np.median(ext_nfw)), 3),
             "NFW_mean_chi2_dof": round(float(np.mean(ext_nfw)), 3),
         },
-        "cross_paper_omega_m_0p13713_check": {
-            "omega_m_eff": OMEGA_M_P1_LOCK,
-            "omega_throat": round(OMEGA_M_P1_LOCK - OMEGA_B, 5),
-            "c200_samples": c200_p1_lock,
-            "N_gal": len(ext_p1_lock),
-            "pure_GR_median_chi2_dof": round(float(np.median(ext_p1_lock)), 3),
-            "pure_GR_mean_chi2_dof": round(float(np.mean(ext_p1_lock)), 3),
+        "secondary_omega_m_0p14210_sensitivity": {
+            "omega_m_eff": OMEGA_M_PLANCK_REF,
+            "omega_throat": round(OMEGA_M_PLANCK_REF - OMEGA_B, 5),
+            "c200_samples": c200_planck_ref,
+            "N_gal": len(ext_planck_ref),
+            "pure_GR_median_chi2_dof": round(float(np.median(ext_planck_ref)), 3),
+            "pure_GR_mean_chi2_dof": round(float(np.mean(ext_planck_ref)), 3),
         },
         "figures_generated": sorted([p.name for p in FIG_DIR.glob("*.pdf")]),
     }
