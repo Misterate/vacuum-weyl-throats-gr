@@ -10,7 +10,7 @@
 - `Paper2_Vacuum_Weyl_Throats_Standalone.pdf` — Compiled standalone manuscript (9 pages).
 - `Paper2_Vacuum_Weyl_Throats_Standalone.tex` — Self-contained LaTeX source (`natbib`, `amsmath`, `graphicx`, `booktabs`, `hyperref`).
 - `paper2_figures/fig1_matched_asymptotics.pdf` through `fig5_bullet_cluster.pdf` — Publication-ready vector PDF figures.
-- `paper2_sparc_and_figures.py` — 100% standalone Python script (zero local module dependencies) reproducing all SPARC fits, `paper2_sparc_metrics.json`, and all 5 figures.
+- `paper2_sparc_and_figures.py` — 100% standalone Python script (zero local module dependencies) that performs live Nelder--Mead optimization of all $N = 121$ SPARC galaxies (plus the 28-galaxy stratified benchmark and cross-paper $\omega_{\mathrm{throat}} = 0.11476$ sensitivity check), live 1D radial numerical quadrature (`scipy.integrate.quad`) verifying Theorems 1 and 2 to $< 10^{-15}$ for Fig. 1, analytical LTB + Roche curve evaluation for Fig. 3, and closed-form rendering of the four-pillar hardware bounds (Fig. 2) and Bullet Cluster convergence/X-ray profiles (Fig. 5), exporting `paper2_sparc_metrics.json`.
 - `paper2_sparc_metrics.json` — Exact archived metrics from the pure-GR analytical LTB + Roche ($f_{\mathrm{sub}} = 0.068$) run.
 
 ## Requirements

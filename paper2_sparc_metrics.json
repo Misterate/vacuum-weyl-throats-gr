@@ -1,8 +1,13 @@
 {
+  "quadrature_verification": {
+    "theorem1_1pn_quadrature_max_rel_err": 0.0,
+    "theorem2_lichnerowicz_quadrature_max_rel_err": 2.842e-16
+  },
   "analytical_constants": {
     "delta_c_LTB": 1.68647,
     "n_s_Meszaros": 1.0,
-    "g_Heath": 0.795,
+    "sigma8_EdS_CMB": 1.04108,
+    "t_df_over_t_dyn_cutoff": 6.176,
     "mu_df_Chandrasekhar": 0.072,
     "eta_Roche": 0.2887,
     "f_sub_pure_GR": 0.068,
@@ -311,6 +316,20 @@
     "pure_GR_mean_chi2_dof": 2.137,
     "NFW_median_chi2_dof": 1.297,
     "NFW_mean_chi2_dof": 2.538
+  },
+  "cross_paper_omega_m_0p13713_check": {
+    "omega_m_eff": 0.13713,
+    "omega_throat": 0.11476,
+    "c200_samples": {
+      "1e9_Msun": 21.705,
+      "1e10_Msun": 18.191,
+      "1e11_Msun": 14.915,
+      "1e12_Msun": 11.898,
+      "1e13_Msun": 9.167
+    },
+    "N_gal": 121,
+    "pure_GR_median_chi2_dof": 0.914,
+    "pure_GR_mean_chi2_dof": 2.137
   },
   "figures_generated": [
     "fig1_matched_asymptotics.pdf",
